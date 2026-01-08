@@ -1,7 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_2/pages/auth/sign_in_page.dart';
-import 'package:flutter_application_2/pages/home_page.dart';
+import 'package:flutter_application_2/pages/menu_page.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -37,9 +38,11 @@ class _SignUpPageState extends State<SignUpPage> {
             email: _emailController.text,
             password: _passwordController.text,
           );
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('isLoggedIn', true);
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => SignInPage()),
+        MaterialPageRoute(builder: (context) => const MenuPage()),
       );
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
@@ -61,9 +64,11 @@ class _SignUpPageState extends State<SignUpPage> {
       //if (kIsWeb) {
         GoogleAuthProvider googleProvider = GoogleAuthProvider();
         await FirebaseAuth.instance.signInWithPopup(googleProvider);
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool('isLoggedIn', true);
         Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => HomePage(title: "Test")),
+        MaterialPageRoute(builder: (context) => const MenuPage()),
       );
       // } else {
       //   final GoogleSignInAccount? googleUser = await GoogleSignIn.instance

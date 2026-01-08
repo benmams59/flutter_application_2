@@ -3,8 +3,9 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_2/pages/auth/sign_up_page.dart';
-import 'package:flutter_application_2/pages/home_page.dart';
+import 'package:flutter_application_2/pages/menu_page.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SignInPage extends StatefulWidget {
   const SignInPage({super.key});
@@ -28,9 +29,11 @@ class _SignInPageState extends State<SignInPage> {
         email: _emailController.text,
         password: _passwordController.text,
       );
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('isLoggedIn', true);
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => HomePage(title: "Test")),
+        MaterialPageRoute(builder: (context) => MenuPage()),
       );
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
@@ -55,9 +58,11 @@ class _SignInPageState extends State<SignInPage> {
       //if (kIsWeb) {
         GoogleAuthProvider googleProvider = GoogleAuthProvider();
         await FirebaseAuth.instance.signInWithPopup(googleProvider);
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool('isLoggedIn', true);
         Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => HomePage(title: "Test")),
+        MaterialPageRoute(builder: (context) => MenuPage()),
       );
       // } else {
       //   final GoogleSignInAccount? googleUser = await GoogleSignIn.instance
